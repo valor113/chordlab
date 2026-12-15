@@ -3,7 +3,8 @@ import { defineStore } from 'pinia'
 
 export const usePracticeStore = defineStore('practice', () => {
   const chords = ref(['Am', 'C', 'G', 'D'])
-  const savedProgressions = ref([])
+  const storedProgressions = localStorage.getItem('chordlab-progressions')
+  const savedProgressions = ref(storedProgressions === null ? [] : JSON.parse(storedProgressions))
 
   function addChord(chordName) {
     chords.value.push(chordName)
@@ -19,6 +20,7 @@ export const usePracticeStore = defineStore('practice', () => {
       chords: chords.value.slice(),
     }
     savedProgressions.value.push(progression)
+    localStorage.setItem('chordlab-progressions', JSON.stringify(savedProgressions.value))
   }
 
   function loadProgression(progression) {
