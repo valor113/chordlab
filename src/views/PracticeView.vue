@@ -13,6 +13,8 @@ const chordName = computed(() => chords.value[currentIndex.value])
 
 const currentChord = computed(() => chordCatalog.find((chord) => chord.name === chordName.value))
 
+const progressionName = ref('')
+
 function changeChord() {
   if (currentIndex.value < chords.value.length - 1) {
     currentIndex.value += 1
@@ -29,6 +31,19 @@ function handleRemove(index) {
 
 <template>
   <h2>Practice</h2>
+  <label for="progression-name">Progression name</label>
+  <input id="progression-name" v-model="progressionName" type="text" />
+
+  <button
+    type="button"
+    :disabled="progressionName.trim() === '' || chords.length === 0"
+    @click="practiceStore.saveProgression(progressionName.trim())"
+  >
+    Save progression
+  </button>
+
+  <p>Saved progressions: {{ practiceStore.savedProgressions.length }}</p>
+
   <ChordCard v-if="currentChord" :chord="currentChord" />
   <p v-if="chords.length === 0">
     Your practice sequence is empty. Add a chord from the Chords page.

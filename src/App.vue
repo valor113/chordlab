@@ -7,6 +7,7 @@ import { RouterLink, RouterView } from 'vue-router'
     <RouterLink :to="{ name: 'Home' }">Home</RouterLink>
     <RouterLink :to="{ name: 'Practice' }">Practice</RouterLink>
     <RouterLink :to="{ name: 'Chords' }">Chords</RouterLink>
+    <RouterLink :to="{ name: 'Progressions' }">Progressions</RouterLink>
   </nav>
   <h1>ChordLab</h1>
   <main>
