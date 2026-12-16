@@ -9,10 +9,12 @@ const practiceStore = usePracticeStore()
 <template>
   <h2>Chords</h2>
 
-  <div v-for="chord in chordCatalog" :key="chord.name">
-    <ChordCard :chord="chord" />
-    <button type="button" @click="practiceStore.addChord(chord.name)">
-      Add {{ chord.name }} to practice
-    </button>
+  <div class="cards">
+    <div v-for="chord in chordCatalog" :key="chord.name" class="card">
+      <ChordCard :chord="chord" />
+      <button type="button" @click="practiceStore.addChord(chord.name)">
+        Add {{ chord.name }} to practice
+      </button>
+    </div>
   </div>
 </template>

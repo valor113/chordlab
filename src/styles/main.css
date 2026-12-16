@@ -1,0 +1,170 @@
+:root {
+  font: 100%/1.5 system-ui, sans-serif;
+  color: #18263a;
+  background: #f5f7fa;
+  --accent: #086c62;
+  --tint: #e4f5f1;
+  --line: #d9e0e7;
+}
+
+* { box-sizing: border-box; }
+body, h1, h2, h3, p, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+p { color: #506075; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3 { line-height: 1.2; letter-spacing: -.03em; }
+h1 { color: var(--accent); font-size: 1.6rem; }
+h2 { font-size: 2rem; margin-bottom: 1.5rem; }
+
+#app {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  width: min(70rem, 92%);
+  margin: auto;
+  padding: 1.25rem 0 3rem;
+}
+
+nav {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  justify-content: flex-end;
+  gap: .25rem;
+}
+
+main {
+  grid-column: 1 / -1;
+  min-width: 0;
+  border-top: 1px solid var(--line);
+  padding-top: clamp(1.5rem, 5vw, 3rem);
+}
+
+button, input, a {
+  font: inherit;
+  min-height: 2.875rem;
+  border-radius: .5rem;
+  padding: .6rem 1rem;
+}
+
+button, a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button, .home a {
+  border: 0;
+  background: var(--accent);
+  color: white;
+}
+
+.secondary, .practice li button {
+  background: white;
+  color: #405166;
+  border: 1px solid var(--line);
+}
+
+nav a:hover, nav .router-link-active, button.secondary:hover, .practice li button:hover {
+  background: var(--tint);
+  color: var(--accent);
+}
+
+button:where(:enabled):hover, .home a:hover { background-color: #04534b; }
+button:disabled { background: #e3e8ee; color: #586679; cursor: default; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1.25rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.home {
+  text-align: center;
+  align-items: center;
+  padding-block: 4rem;
+}
+
+.home h2 { margin: 0; }
+.home p { font-size: 1.25rem; }
+
+.chord { text-align: center; }
+.chord h3 { font-size: 2rem; color: var(--accent); }
+.chord p { margin: .5rem 0 1rem; font-size: .9rem; }
+.chord .string-markers, .chord .fret-row {
+  margin-inline: auto;
+  width: fit-content;
+  grid-template-columns: repeat(6, 1.8rem);
+}
+
+.chord .string-markers { border-bottom: 3px solid currentColor; }
+.chord .fret-cell, .chord .fret-label { line-height: 2rem; }
+.fret-cell strong { font-size: 1.25rem; color: var(--accent); }
+
+.progressions {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+}
+
+.progressions .card { flex-direction: row; flex-wrap: wrap; gap: .75rem; }
+.progressions article { width: 100%; margin-bottom: auto; }
+.progressions p { margin: .75rem 0; color: var(--accent); font-weight: 600; }
+.progressions button { align-self: end; }
+.progressions button:first-of-type { flex: 1 0 auto; }
+
+.save-form, .practice { max-width: 48rem; margin: 0 auto 1.25rem; }
+.save-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: .75rem;
+}
+
+.save-form label, .save-form p { grid-column: 1 / -1; }
+.save-form label { font-weight: 600; }
+input { min-width: 0; border: 1px solid #aebac7; }
+.save-form p { font-size: .95rem; }
+.save-form [role="status"] { color: var(--accent); }
+.save-form [role="status"]:empty, .practice ol:empty { display: none; }
+.practice .chord h3 { font-size: 3rem; }
+.controls { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.controls button { min-height: 3.25rem; font-size: 1.1rem; }
+.practice ol { order: 1; }
+.practice li {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .5rem;
+  font-weight: 600;
+  border-top: 1px solid var(--line);
+}
+
+.practice li:has(span) { background: var(--tint); color: var(--accent); }
+.practice li button { margin-left: auto; font-size: .9rem; }
+
+@media (max-width: 43rem) {
+  #app { grid-template-columns: 100%; justify-items: center; }
+  nav { grid-area: 2 / 1; flex-wrap: wrap; justify-content: center; }
+  nav a { padding-inline: .5rem; font-size: .9rem; }
+  main { width: 100%; }
+  .cards, .save-form { grid-template-columns: 100%; }
+}
+
+@media (max-width: 28rem) {
+  nav { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .controls { grid-template-columns: 1fr; }
+  .practice li { flex-wrap: wrap; }
+}

@@ -49,27 +49,33 @@ function handleSaveProgression() {
 
 <template>
   <h2>Practice</h2>
-  <label for="progression-name">Progression name</label>
-  <input id="progression-name" v-model="progressionName" type="text" />
+  <div class="card save-form">
+    <label for="progression-name">Progression name</label>
+    <input id="progression-name" v-model="progressionName" type="text" />
 
-  <button
-    type="button"
-    :disabled="progressionName.trim() === '' || chords.length === 0"
-    @click="handleSaveProgression"
-  >
-    Save progression
-  </button>
-  <p role="status">{{ saveMessage }}</p>
-  <p>Saved progressions: {{ practiceStore.savedProgressions.length }}</p>
+    <button
+      type="button"
+      :disabled="progressionName.trim() === '' || chords.length === 0"
+      @click="handleSaveProgression"
+    >
+      Save progression
+    </button>
+    <p role="status">{{ saveMessage }}</p>
+    <p>Saved progressions: {{ practiceStore.savedProgressions.length }}</p>
+  </div>
 
-  <ChordCard v-if="currentChord" :chord="currentChord" />
-  <EmptyState
-    v-if="chords.length === 0"
-    message="Your practice sequence is empty. Add a chord from the Chords page."
-  />
-  <ChordSequence :chords="chords" :currentIndex="currentIndex" @remove="handleRemove" />
-  <button :disabled="chords.length === 0" @click="previousChord">Previous chord</button>
-  <button :disabled="chords.length === 0" @click="changeChord">Next chord</button>
+  <div class="card practice">
+    <ChordCard v-if="currentChord" :chord="currentChord" />
+    <EmptyState
+      v-if="chords.length === 0"
+      message="Your practice sequence is empty. Add a chord from the Chords page."
+    />
+    <ChordSequence :chords="chords" :currentIndex="currentIndex" @remove="handleRemove" />
+    <div class="controls">
+      <button :disabled="chords.length === 0" @click="previousChord">Previous chord</button>
+      <button :disabled="chords.length === 0" @click="changeChord">Next chord</button>
+    </div>
+  </div>
 </template>
 
 <style scoped></style>
