@@ -4,6 +4,7 @@ import ChordSequence from '../components/ChordSequence.vue'
 import ChordCard from '../components/ChordCard.vue'
 import { chordCatalog } from '../data/chords.js'
 import { usePracticeStore } from '../stores/practice.js'
+import EmptyState from '../components/EmptyState.vue'
 
 const practiceStore = usePracticeStore()
 const chords = computed(() => practiceStore.chords)
@@ -15,6 +16,8 @@ const currentChord = computed(() => chordCatalog.find((chord) => chord.name === 
 
 const progressionName = ref('')
 
+const saveMessage = ref('')
+
 function changeChord() {
   if (currentIndex.value < chords.value.length - 1) {
     currentIndex.value += 1
@@ -22,10 +25,25 @@ function changeChord() {
     currentIndex.value = 0
   }
 }
+function previousChord() {
+  if (currentIndex.value > 0) {
+    currentIndex.value -= 1
+  } else {
+    currentIndex.value = chords.value.length - 1
+  }
+}
 
 function handleRemove(index) {
   practiceStore.removeChord(index)
   currentIndex.value = 0
+}
+
+function handleSaveProgression() {
+  const name = progressionName.value.trim()
+
+  practiceStore.saveProgression(name)
+  saveMessage.value = `Saved "${name}".`
+  progressionName.value = ''
 }
 </script>
 
@@ -37,18 +55,20 @@ function handleRemove(index) {
   <button
     type="button"
     :disabled="progressionName.trim() === '' || chords.length === 0"
-    @click="practiceStore.saveProgression(progressionName.trim())"
+    @click="handleSaveProgression"
   >
     Save progression
   </button>
-
+  <p role="status">{{ saveMessage }}</p>
   <p>Saved progressions: {{ practiceStore.savedProgressions.length }}</p>
 
   <ChordCard v-if="currentChord" :chord="currentChord" />
-  <p v-if="chords.length === 0">
-    Your practice sequence is empty. Add a chord from the Chords page.
-  </p>
+  <EmptyState
+    v-if="chords.length === 0"
+    message="Your practice sequence is empty. Add a chord from the Chords page."
+  />
   <ChordSequence :chords="chords" :currentIndex="currentIndex" @remove="handleRemove" />
+  <button :disabled="chords.length === 0" @click="previousChord">Previous chord</button>
   <button :disabled="chords.length === 0" @click="changeChord">Next chord</button>
 </template>
 

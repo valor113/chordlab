@@ -1,6 +1,8 @@
 <script setup>
 import { usePracticeStore } from '../stores/practice'
 import { useRouter } from 'vue-router'
+import ProgressionCard from '../components/ProgressionCard.vue'
+import EmptyState from '../components/EmptyState.vue'
 
 const practiceStore = usePracticeStore()
 const router = useRouter()
@@ -14,12 +16,16 @@ function startProgression(progression) {
 <template>
   <h2>My progressions</h2>
 
-  <p v-if="practiceStore.savedProgressions.length === 0">You haven't saved any progressions yet.</p>
+  <EmptyState
+    v-if="practiceStore.savedProgressions.length === 0"
+    message="You haven't saved any progressions yet."
+  />
 
   <ul v-else>
     <li v-for="(progression, index) in practiceStore.savedProgressions" :key="index">
-      {{ progression.name }}: {{ progression.chords.join(' → ') }}
+      <ProgressionCard :progression="progression" />
       <button type="button" @click="startProgression(progression)">Load into practice</button>
+      <button type="button" @click="practiceStore.deleteProgression(index)">Delete</button>
     </li>
   </ul>
 </template>

@@ -27,5 +27,18 @@ export const usePracticeStore = defineStore('practice', () => {
     chords.value = progression.chords.slice()
   }
 
-  return { chords, addChord, removeChord, savedProgressions, saveProgression, loadProgression }
+  function deleteProgression(index) {
+    savedProgressions.value.splice(index, 1)
+    localStorage.setItem('chordlab-progressions', JSON.stringify(savedProgressions.value))
+  }
+
+  return {
+    chords,
+    addChord,
+    removeChord,
+    savedProgressions,
+    saveProgression,
+    loadProgression,
+    deleteProgression,
+  }
 })
