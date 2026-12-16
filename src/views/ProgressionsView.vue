@@ -21,11 +21,11 @@ function startProgression(progression) {
     message="You haven't saved any progressions yet."
   />
 
-  <ul v-else>
-    <li v-for="(progression, index) in practiceStore.savedProgressions" :key="index">
+  <ul v-else class="cards progressions">
+    <li v-for="(progression, index) in practiceStore.savedProgressions" :key="index" class="card">
       <ProgressionCard :progression="progression" />
       <button type="button" @click="startProgression(progression)">Load into practice</button>
-      <button type="button" @click="practiceStore.deleteProgression(index)">Delete</button>
+      <button class="secondary" type="button" @click="practiceStore.deleteProgression(index)">Delete</button>
     </li>
   </ul>
 </template>

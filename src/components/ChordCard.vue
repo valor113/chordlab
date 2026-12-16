@@ -4,7 +4,7 @@ defineProps(['chord'])
 </script>
 
 <template>
-  <article>
+  <article class="chord">
     <h3>{{ chord.name }}</h3>
     <p>Frets: {{ chord.frets.join(' | ') }}</p>
     <ChordDiagram :frets="chord.frets" />

@@ -14,10 +14,3 @@ import { RouterLink, RouterView } from 'vue-router'
     <RouterView />
   </main>
 </template>
-
-<style scoped>
-nav {
-  display: flex;
-  gap: 1rem;
-}
-</style>
